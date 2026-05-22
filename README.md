@@ -48,3 +48,17 @@ Persistent structures implemented on top of Hashes. Supports secondary indexes t
 ![](http://media.charlesleifer.com/blog/photos/p1420743625.21.png)
 
 Please open a [github issue](https://github.com/coleifer/walrus/issues/new) and I will try my best to fix it!
+
+
+### Lua scripts shipped with walrus
+
+walrus ships a small set of atomic Lua scripts loaded on demand:
+
+| Script                 | Used by                  | Purpose                                              |
+|------------------------|--------------------------|------------------------------------------------------|
+| `lock_release.lua`     | `walrus.lock.Lock`       | Release lock only when held by the calling token.    |
+| `rate_limit.lua`       | `walrus.rate_limit.RateLimit` | Atomic token-bucket / sliding-window dispatch.  |
+| `cache_compact.lua`    | `walrus.cache.Cache.compact()` | Bulk-delete cache entries below a TTL floor.    |
+
+You normally don't need to interact with these directly; they're
+loaded via EVALSHA when the corresponding helper is first used.
